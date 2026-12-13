@@ -3,11 +3,11 @@ package com.example.lms.controller;
 
 import com.example.lms.dto.CreateTeacherRequest;
 import com.example.lms.dto.TeacherResponse;
+import com.example.lms.dto.UpdateTeacherRequest;
 import com.example.lms.service.TeacherService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/teachers")
@@ -21,5 +21,23 @@ public class TeacherController {
     @PostMapping
     public TeacherResponse create(@RequestBody CreateTeacherRequest request) {
         return teacherService.create(request);
+    }
+
+    @GetMapping("/{id}")
+    public TeacherResponse getById(@PathVariable Long id) {
+        return teacherService.getById(id);
+    }
+
+    @GetMapping
+    public List<TeacherResponse> getAll() {
+        return teacherService.getAll();
+    }
+
+    @PutMapping("/{id}")
+    public TeacherResponse update(
+            @PathVariable Long id,
+            @RequestBody UpdateTeacherRequest request
+            ) {
+        return teacherService.update(id, request);
     }
 }
