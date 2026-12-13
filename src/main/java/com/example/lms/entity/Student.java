@@ -3,7 +3,6 @@ package com.example.lms.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
-import javax.swing.*;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -29,7 +28,7 @@ public class Student {
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "student_groups",
-            JoinColumn = @JoinColumn(name = "student_id"),
+            joinColumns = @JoinColumn(name = "student_id"),
             inverseJoinColumns = @JoinColumn(name = "group_id")
     )
     @Builder.Default
