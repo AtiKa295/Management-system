@@ -40,4 +40,9 @@ public class TeacherController {
             ) {
         return teacherService.update(id, request);
     }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        teacherService.delete(id);
+    }
 }

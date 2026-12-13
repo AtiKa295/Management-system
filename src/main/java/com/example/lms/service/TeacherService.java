@@ -48,4 +48,9 @@ public class TeacherService {
         Teacher savedTeacher = teacherRepository.save(teacher);
         return teacherMapper.toResponse(savedTeacher);
     }
+
+    public void delete(Long id) {
+        Teacher teacher = teacherRepository.findById(id).orElseThrow();
+        teacherRepository.delete(teacher);
+    }
 }
