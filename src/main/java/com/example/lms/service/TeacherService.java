@@ -7,7 +7,6 @@ import com.example.lms.entity.Teacher;
 import com.example.lms.mapper.TeacherMapper;
 import com.example.lms.repository.TeacherRepository;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
