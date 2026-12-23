@@ -1,4 +1,9 @@
 package com.example.lms.dto;
 
-public record CreateTeacherRequest(String firstName, String lastName) {
+import jakarta.validation.constraints.NotBlank;
+
+public record CreateTeacherRequest(
+        @NotBlank String firstName,
+        @NotBlank String lastName
+) {
 }

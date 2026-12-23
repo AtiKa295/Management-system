@@ -5,6 +5,7 @@ import com.example.lms.dto.CreateTeacherRequest;
 import com.example.lms.dto.TeacherResponse;
 import com.example.lms.dto.UpdateTeacherRequest;
 import com.example.lms.service.TeacherService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,7 +20,7 @@ public class TeacherController {
     }
 
     @PostMapping
-    public TeacherResponse create(@RequestBody CreateTeacherRequest request) {
+    public TeacherResponse create(@Valid @RequestBody CreateTeacherRequest request) {
         return teacherService.create(request);
     }
 
@@ -36,7 +37,7 @@ public class TeacherController {
     @PutMapping("/{id}")
     public TeacherResponse update(
             @PathVariable Long id,
-            @RequestBody UpdateTeacherRequest request
+            @Valid @RequestBody UpdateTeacherRequest request
             ) {
         return teacherService.update(id, request);
     }
